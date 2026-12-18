@@ -31,3 +31,28 @@ def knight_move(start: Tuple[int, int], finish: Tuple[int, int]) -> int:
                 distance[next_cell] = distance[cell] + 1
                 queue.append(next_cell)
     return -1
+
+
+def knights_collision(first: Tuple[int, int], second: Tuple[int, int]) -> int:
+    """Оба коня ходят одновременно, без пропуска хода."""
+    steps = knight_move(first, second)
+    if steps % 2 == 1:
+        return -1
+    return steps // 2
+
+
+if __name__ == "__main__":
+    examples = [
+        ((1, 1), (2, 3)),
+        ((1, 1), (4, 4)),
+        ((1, 1), (8, 8)),
+        ((4, 4), (4, 4)),
+    ]
+    for start, finish in examples:
+        print(start, finish)
+        print("Один конь:", knight_move(start, finish))
+        print("До встречи:", knights_collision(start, finish))
+    try:
+        knight_move((0, 1), (8, 8))
+    except ValueError as error:
+        print(error)
